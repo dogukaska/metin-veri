@@ -10,14 +10,15 @@
 <link rel="stylesheet" href="/tool-links.css?v=20261126b">
 <script src="/theme.js?v=20261126c"></script>
 <script src="vendor/papaparse.min.js?v=5.5.3" defer></script>
-<script type="module" src="app.js?v=3"></script>
+<script type="module" src="app.js?v=4"></script>
 </head>
 <body><main class="tool">
 <header><a class="back" href="/">Dijital Çakı</a>
 <h1>Metin ve Veri</h1><p class="intro">Metni say, temizle ve karşılaştır. Listelerden bağlantıları ayıkla veya CSV kayıtlarını kontrol et.</p></header>
 <nav class="tool-links" aria-label="Metin ve Veri araçları"><a href="./excel/">CSV ↔ Excel</a></nav>
 <section class="panel">
-<label for="mode">İşlem</label><select id="mode"><option value="diff">İki metni karşılaştır</option><option value="lines">Yinelenen satırları kaldır</option><option value="csv">Yinelenen CSV kayıtlarını kaldır</option><option value="sayac">Kelime ve karakter sayacı</option><option value="temizle">Metin temizleyici</option><option value="ayikla">Bağlantı ve e-posta ayıkla</option><option value="tablo">CSV veri kontrolü</option></select>
+<label for="mode">İşlem</label><select id="mode"><option value="diff">İki metni karşılaştır</option><option value="lines">Yinelenen satırları kaldır</option><option value="csv">Yinelenen CSV kayıtlarını kaldır</option><option value="sayac">Kelime ve karakter sayacı</option><option value="temizle">Metin temizleyici</option><option value="ayikla">Bağlantı ve e-posta ayıkla</option><option value="tablo">CSV veri kontrolü</option><option value="json">JSON doğrula ve biçimlendir</option><option value="baglanti">Bağlantıdaki takip etiketlerini temizle</option></select>
+<label id="json-options" hidden>JSON çıktısı<select id="json-format"><option value="pretty">Girintili</option><option value="compact">Tek satır</option></select></label>
 <div id="clean-options" hidden>
 <label><input id="trim" type="checkbox" checked> Satır başı ve sonundaki boşlukları sil</label>
 <label><input id="empty" type="checkbox" checked> Boş satırları kaldır</label>

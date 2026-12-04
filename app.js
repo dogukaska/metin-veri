@@ -1,3 +1,4 @@
+import { cleanUrl, formatJson } from "./structured-text.mjs?v=1";
 import { cleanLines, extractItems, summarizeTable, summarizeText } from "./text-tools.js?v=1";
 const $=id=>document.getElementById(id);
 let result = "", revision = 0;
@@ -14,16 +15,17 @@ function selectMode() {
   $("second-label").hidden=mode!=="diff";
   const tabular = mode === "csv" || mode === "tablo";
   $("csv-label").hidden = $("delimiter-label").hidden = !tabular;
+  $("json-options").hidden = mode !== "json";
   $("clean-options").hidden = mode !== "temizle";
   $("extract-options").hidden = mode !== "ayikla";
-  $("input-label").textContent = tabular ? "CSV metni (ilk satır başlıktır)" : mode === "diff" ? "İlk metin" : "Metin";
+  $("input-label").textContent = tabular ? "CSV metni (ilk satır başlıktır)" : ({ diff: "İlk metin", json: "JSON metni", baglanti: "Web adresi" }[mode] || "Metin");
   clear();
 }
 const linkedMode = new URLSearchParams(location.search).get("arac");
 if ([...$("mode").options].some(option => option.value === linkedMode)) $("mode").value = linkedMode;
 selectMode();
 $("mode").addEventListener("change", selectMode);
-for (const id of ["trim", "empty", "unique", "sort", "extract-kind", "delimiter"]) $(id).addEventListener("change", clear);
+for (const id of ["trim", "empty", "unique", "sort", "extract-kind", "delimiter", "json-format"]) $(id).addEventListener("change", clear);
 for (const id of ["first","second"]) $(id).addEventListener("input",clear);
 $("file").addEventListener("change",async () => {
   const file=$("file").files[0];
@@ -91,6 +93,13 @@ $("run").addEventListener("click",() => {
       const unique=[...new Set(source)];
       result=unique.join("\n");
       $("status").textContent=(source.length-unique.length)+" yinelenen satır kaldırıldı.";
+    } else if (mode === "json") {
+      result = formatJson(input, $("json-format").value === "compact");
+      $("status").textContent = "JSON geçerli.";
+    } else if (mode === "baglanti") {
+      const cleaned = cleanUrl(input);
+      result = cleaned.value;
+      $("status").textContent = cleaned.removed ? cleaned.removed + " takip etiketi kaldırıldı." : "Bilinen takip etiketi bulunamadı.";
     } else if (mode === "sayac") {
       result = summarizeText(input);
       $("status").textContent = "Metin sayıldı.";
@@ -140,7 +149,8 @@ $("copy").addEventListener("click",async ()=>{
 });
 $("download").addEventListener("click",()=>{
   const csv=$("mode").value==="csv";
-  const url=URL.createObjectURL(new Blob([csv?"\uFEFF":"",result],{type:csv?"text/csv;charset=utf-8":"text/plain;charset=utf-8"}));
-  const a=document.createElement("a");a.href=url;a.download=csv?"temiz-veri.csv":"sonuc.txt";a.click();
+  const json=$("mode").value==="json";
+  const url=URL.createObjectURL(new Blob([csv?"\uFEFF":"",result],{type:csv?"text/csv;charset=utf-8":json?"application/json":"text/plain;charset=utf-8"}));
+  const a=document.createElement("a");a.href=url;a.download=csv?"temiz-veri.csv":json?"sonuc.json":"sonuc.txt";a.click();
   setTimeout(()=>URL.revokeObjectURL(url),4000);
 });
