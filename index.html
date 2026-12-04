@@ -10,17 +10,26 @@
 <link rel="stylesheet" href="/tool-links.css?v=20261126b">
 <script src="/theme.js?v=20261126c"></script>
 <script src="vendor/papaparse.min.js?v=5.5.3" defer></script>
-<script type="module" src="app.js?v=2"></script>
+<script type="module" src="app.js?v=4"></script>
 </head>
 <body><main class="tool">
 <header><a class="back" href="/">Dijital Çakı</a>
-<h1>Metin ve Veri</h1><p class="intro">Metinleri karşılaştır, yinelenen satırları temizle ve CSV kayıtlarını düzenle.</p></header>
+<h1>Metin ve Veri</h1><p class="intro">Metni say, temizle ve karşılaştır. Listelerden bağlantıları ayıkla veya CSV kayıtlarını kontrol et.</p></header>
 <nav class="tool-links" aria-label="Metin ve Veri araçları"><a href="./excel/">CSV ↔ Excel</a></nav>
 <section class="panel">
-<label for="mode">İşlem</label><select id="mode"><option value="diff">İki metni karşılaştır</option><option value="lines">Yinelenen satırları kaldır</option><option value="csv">Yinelenen CSV kayıtlarını kaldır</option></select>
-<div class="dual"><label>İlk metin<textarea id="first" rows="10"></textarea></label>
+<label for="mode">İşlem</label><select id="mode"><option value="diff">İki metni karşılaştır</option><option value="lines">Yinelenen satırları kaldır</option><option value="csv">Yinelenen CSV kayıtlarını kaldır</option><option value="sayac">Kelime ve karakter sayacı</option><option value="temizle">Metin temizleyici</option><option value="ayikla">Bağlantı ve e-posta ayıkla</option><option value="tablo">CSV veri kontrolü</option><option value="json">JSON doğrula ve biçimlendir</option><option value="baglanti">Bağlantıdaki takip etiketlerini temizle</option></select>
+<label id="json-options" hidden>JSON çıktısı<select id="json-format"><option value="pretty">Girintili</option><option value="compact">Tek satır</option></select></label>
+<div id="clean-options" hidden>
+<label><input id="trim" type="checkbox" checked> Satır başı ve sonundaki boşlukları sil</label>
+<label><input id="empty" type="checkbox" checked> Boş satırları kaldır</label>
+<label><input id="unique" type="checkbox"> Aynı satırın ilkini tut</label>
+<label><input id="sort" type="checkbox"> Türkçe alfabeye göre sırala</label>
+</div>
+<label id="extract-options" hidden>Ayıklanacak içerik<select id="extract-kind"><option value="links">Web bağlantıları (http/https)</option><option value="emails">E-posta adresleri</option></select></label>
+<div class="dual"><label><span id="input-label">İlk metin</span><textarea id="first" rows="10"></textarea></label>
 <label id="second-label">İkinci metin<textarea id="second" rows="10"></textarea></label></div>
 <label id="csv-label" hidden>CSV dosyası seç<input id="file" type="file" accept=".csv,text/csv"></label>
+<label id="delimiter-label" hidden>CSV ayıracı<select id="delimiter"><option value="">Otomatik</option><option value=",">Virgül</option><option value=";">Noktalı virgül</option><option value="tab">Sekme</option></select></label>
 <div class="row"><button id="run" class="primary">İşle</button><button id="copy" disabled>Kopyala</button><button id="download" disabled>İndir</button></div>
 <p id="status" role="status"></p><pre id="diff" hidden aria-label="Metin farkları"></pre>
 <label id="output-label" hidden>Sonuç<textarea id="output" rows="10" readonly></textarea></label>

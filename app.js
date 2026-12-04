@@ -1,3 +1,5 @@
+import { cleanUrl, formatJson } from "./structured-text.mjs?v=1";
+import { cleanLines, extractItems, summarizeTable, summarizeText } from "./text-tools.js?v=1";
 const $=id=>document.getElementById(id);
 let result = "", revision = 0;
 const lines = text => text.replace(/\r\n?/g,"\n").split("\n");
@@ -8,12 +10,22 @@ function clear() {
   $("copy").disabled = $("download").disabled = true;
   $("status").textContent = "";
 }
-$("mode").addEventListener("change",() => {
+function selectMode() {
   const mode=$("mode").value;
   $("second-label").hidden=mode!=="diff";
-  $("csv-label").hidden=mode!=="csv";
+  const tabular = mode === "csv" || mode === "tablo";
+  $("csv-label").hidden = $("delimiter-label").hidden = !tabular;
+  $("json-options").hidden = mode !== "json";
+  $("clean-options").hidden = mode !== "temizle";
+  $("extract-options").hidden = mode !== "ayikla";
+  $("input-label").textContent = tabular ? "CSV metni (ilk satır başlıktır)" : ({ diff: "İlk metin", json: "JSON metni", baglanti: "Web adresi" }[mode] || "Metin");
   clear();
-});
+}
+const linkedMode = new URLSearchParams(location.search).get("arac");
+if ([...$("mode").options].some(option => option.value === linkedMode)) $("mode").value = linkedMode;
+selectMode();
+$("mode").addEventListener("change", selectMode);
+for (const id of ["trim", "empty", "unique", "sort", "extract-kind", "delimiter", "json-format"]) $(id).addEventListener("change", clear);
 for (const id of ["first","second"]) $(id).addEventListener("input",clear);
 $("file").addEventListener("change",async () => {
   const file=$("file").files[0];
@@ -59,7 +71,7 @@ $("run").addEventListener("click",() => {
     $("status").textContent="İşlemek için metin gir veya bir CSV dosyası seç.";
     return;
   }
-  if(input.length>5_000_000||$("second").value.length>5_000_000) {
+  if(input.length>5_000_000||(mode==="diff"&&$("second").value.length>5_000_000)) {
     $("status").textContent="Metin çok uzun.";
     return;
   }
@@ -81,20 +93,48 @@ $("run").addEventListener("click",() => {
       const unique=[...new Set(source)];
       result=unique.join("\n");
       $("status").textContent=(source.length-unique.length)+" yinelenen satır kaldırıldı.";
+    } else if (mode === "json") {
+      result = formatJson(input, $("json-format").value === "compact");
+      $("status").textContent = "JSON geçerli.";
+    } else if (mode === "baglanti") {
+      const cleaned = cleanUrl(input);
+      result = cleaned.value;
+      $("status").textContent = cleaned.removed ? cleaned.removed + " takip etiketi kaldırıldı." : "Bilinen takip etiketi bulunamadı.";
+    } else if (mode === "sayac") {
+      result = summarizeText(input);
+      $("status").textContent = "Metin sayıldı.";
+    } else if (mode === "temizle") {
+      const options = Object.fromEntries(["trim", "empty", "unique", "sort"].map(key => [key, $(key).checked]));
+      result = cleanLines(input, options);
+      $("status").textContent = "Metin temizlendi.";
+    } else if (mode === "ayikla") {
+      const items = extractItems(input, $("extract-kind").value);
+      result = items.join("\n");
+      $("status").textContent = items.length + " farklı sonuç bulundu.";
+      if (!items.length) return;
     } else {
-      const csv=window.Papa.parse(input,{skipEmptyLines:"greedy"});
+      const separator = $("delimiter").value;
+      const csv = window.Papa.parse(input, {
+        delimiter: separator === "tab" ? "\t" : separator,
+        skipEmptyLines: mode === "tablo" ? true : "greedy"
+      });
       const error=csv.errors.find(e=>e.type==="Quotes");
       if(error) throw Error("CSV’de kapanmamış tırnak var.");
       const [header,...records]=csv.data;
       if (!header) throw Error("CSV’de işlenecek kayıt yok.");
-      const seen=new Set();
-      const unique=records.filter(row=>{
-        const key=JSON.stringify(row);
-        if(seen.has(key)) return false;
-        seen.add(key);return true;
-      });
-      result=window.Papa.unparse([header,...unique],{delimiter:csv.meta.delimiter,escapeFormulae:true});
-      $("status").textContent=(records.length-unique.length)+" yinelenen kayıt kaldırıldı.";
+      if (mode === "tablo") {
+        result = summarizeTable(header, records);
+        $("status").textContent = "Başlık satırı ve boş satırlar kayıt sayısına dahil edilmedi.";
+      } else {
+        const seen=new Set();
+        const unique=records.filter(row=>{
+          const key=JSON.stringify(row);
+          if(seen.has(key)) return false;
+          seen.add(key);return true;
+        });
+        result=window.Papa.unparse([header,...unique],{delimiter:csv.meta.delimiter,escapeFormulae:true});
+        $("status").textContent=(records.length-unique.length)+" yinelenen kayıt kaldırıldı.";
+      }
     }
     if(mode!=="diff") {
       $("output").value=result;
@@ -109,7 +149,8 @@ $("copy").addEventListener("click",async ()=>{
 });
 $("download").addEventListener("click",()=>{
   const csv=$("mode").value==="csv";
-  const url=URL.createObjectURL(new Blob([csv?"\uFEFF":"",result],{type:csv?"text/csv;charset=utf-8":"text/plain;charset=utf-8"}));
-  const a=document.createElement("a");a.href=url;a.download=csv?"temiz-veri.csv":"sonuc.txt";a.click();
+  const json=$("mode").value==="json";
+  const url=URL.createObjectURL(new Blob([csv?"\uFEFF":"",result],{type:csv?"text/csv;charset=utf-8":json?"application/json":"text/plain;charset=utf-8"}));
+  const a=document.createElement("a");a.href=url;a.download=csv?"temiz-veri.csv":json?"sonuc.json":"sonuc.txt";a.click();
   setTimeout(()=>URL.revokeObjectURL(url),4000);
 });
