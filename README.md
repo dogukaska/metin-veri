@@ -1,18 +1,13 @@
 # Metin ve Veri
 
-Dijital Çakı’nın tarayıcıda çalışan metin karşılaştırma, satır temizleme ve CSV tekilleştirme aracı.
+Araç seç, metnini yapıştır veya dosyanı aç. Sonucu kopyala ya da araçta sunulan biçimde indir. [Metin ve Veri araçlarını aç](https://dogukaska.github.io/metin-veri/)
 
-CSV için [PapaParse 5.5.3](https://github.com/mholt/PapaParse) kullanılır. MIT lisans bildirimi `vendor/` dizinindedir. CSV’nin ilk satırı başlık kabul edilir.
+- Kelime, karakter ve yaklaşık okuma süresini say. Boşlukları ve tekrarları temizle, satırları Türkçe sırala. [Sayaç](https://dogukaska.github.io/metin-veri/?arac=sayac) · [Metin Temizleyici](https://dogukaska.github.io/metin-veri/?arac=temizle)
+- Metinden bağlantı ve e-posta ayıkla. URL’deki takip etiketlerini temizle. [Bağlantı ve E-posta Ayıkla](https://dogukaska.github.io/metin-veri/?arac=ayikla) · [Bağlantıyı Temizle](https://dogukaska.github.io/metin-veri/?arac=baglanti)
+- İki metni karşılaştır veya JSON’u doğrula ve biçimlendir. [İki Metni Karşılaştır](https://dogukaska.github.io/metin-veri/?arac=diff) · [JSON Doğrula ve Biçimlendir](https://dogukaska.github.io/metin-veri/?arac=json)
+- CSV’nin ilk satırını başlık kabul ederek eksik hücreleri ve yinelenen satırları bul. [CSV Veri Kontrolü](https://dogukaska.github.io/metin-veri/?arac=tablo)
+- CSV ve XLSX’i dönüştür. CSV hücreleri XLSX’e metin olarak aktarılır. XLSX’ten CSV’ye tek bir çalışma sayfası aktarılır. CSV, Excel biçimlendirmesini ve formüllerini korumaz. [CSV ↔ Excel](https://dogukaska.github.io/metin-veri/excel/)
 
-CSV yükleme hatasının düzeltilmesinde ve tarayıcı testlerinde OpenAI Codex kullanıldı.
+Metin ve dosyalar tarayıcıda işlenir.
 
-[CSV ↔ Excel](https://dogukaska.github.io/metin-veri/excel/) CSV ve XLSX dosyalarını tarayıcıda dönüştürür. CSV hücreleri XLSX’e metin olarak aktarılır. XLSX’ten CSV’ye aktarımda tek bir sayfa seçilir ve görüntülenen değerler kullanılır.
-
-XLSX için yayımlayıcının [SheetJS CE 0.20.3 dağıtımı](https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz) kullanılır. Apache 2.0 lisansı `vendor/SHEETJS-LICENSE` dosyasındadır. Dönüştürücü ve tarayıcı kontrolleri OpenAI Codex desteğiyle geliştirildi.
-
-Metin ve Veri sayfasında dört işlem doğrudan açılabilir.
-
-- [Kelime ve Karakter Sayacı](https://dogukaska.github.io/metin-veri/?arac=sayac) paragraf sayısını ve yaklaşık okuma süresini de gösterir.
-- [Metin Temizleyici](https://dogukaska.github.io/metin-veri/?arac=temizle) boşlukları, boş satırları ve tekrarları isteğe bağlı temizler, listeleri Türkçe alfabeye göre sıralar.
-- [Bağlantı ve E-posta Ayıkla](https://dogukaska.github.io/metin-veri/?arac=ayikla) aynı adresin ilkini tutar ve sonuçları satır satır verir.
-- [CSV Veri Kontrolü](https://dogukaska.github.io/metin-veri/?arac=tablo) başlığı izleyen kayıtlarda eksik hücreleri, yinelenen satırları ve sütun sayısı uyuşmazlıklarını raporlar.
+CSV için [PapaParse](https://github.com/mholt/PapaParse) (MIT), Excel için [SheetJS CE 0.20.3](https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz) (Apache 2.0) kullanılır. Lisans bildirimleri `vendor/` dizinindedir.
