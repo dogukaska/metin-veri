@@ -1,0 +1,9 @@
+.password .opt { display: flex; align-items: center; gap: 8px; font-size: .875rem; padding: 3px 0; }
+.password .opt input { width: auto; margin: 0; accent-color: var(--ink); }
+.password input[type=range] { width: 100%; accent-color: var(--ink); }
+.password #word-options, .password #char-options { display: grid; gap: 4px; }
+.pw-list { list-style: none; margin: 0; padding: 0; }
+.pw-list li { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.pw-list li:last-child { border-bottom: 0; }
+.pw-list code { flex: 1; min-width: 0; overflow-wrap: anywhere; font: 500 1rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; user-select: all; }
+.pw-list button { flex: none; }

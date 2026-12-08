@@ -1,0 +1,9 @@
+.draw .opt { display: flex; align-items: center; gap: 8px; font-size: .875rem; padding: 3px 0; }
+.draw .opt input { width: auto; margin: 0; accent-color: var(--ink); }
+.draw .spinner { min-height: 2.6rem; display: flex; align-items: center; justify-content: center; font: 600 1.6rem/1.2 inherit; letter-spacing: -.01em; overflow-wrap: anywhere; text-align: center; }
+.draw .spinner:empty { display: none; }
+.draw #result h2 { font-size: .95rem; margin: 10px 0 4px; }
+.draw #result ol { margin: 0; padding-left: 1.6em; }
+.draw #result li { padding: 4px 0; font-size: 1.05rem; overflow-wrap: anywhere; }
+.draw #result .winners li { font-weight: 600; font-size: 1.25rem; }
+.draw #result .meta { color: var(--mute); font-size: .8rem; margin-top: 10px; }

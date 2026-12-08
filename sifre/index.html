@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#efede8">
+<title>Şifre Oluşturucu · Dijital Çakı</title>
+<link rel="icon" href="/icons/dijital-caki.svg">
+<link rel="stylesheet" href="/tool.css?v=20261126d">
+<link rel="stylesheet" href="/gunluk/style.css?v=1">
+<link rel="stylesheet" href="./sifre.css?v=1">
+<script src="/theme.js?v=20261126c"></script>
+<script type="module" src="./app.js?v=1"></script>
+</head>
+<body>
+<main class="tool daily password">
+  <header>
+    <a class="back" href="/#metin-veri">Uygulamalar</a>
+    <h1>Şifre Oluşturucu</h1>
+    <p class="intro">Güçlü şifre üret. Şifreler yalnızca bu cihazda üretilir, hiçbir yere kaydedilmez.</p>
+  </header>
+  <section class="panel" aria-label="Şifre ayarları">
+    <div class="row" role="group" aria-label="Şifre türü">
+      <button type="button" data-kind="words" aria-pressed="true">Akılda kalır</button>
+      <button type="button" data-kind="chars" aria-pressed="false">Karışık</button>
+      <button type="button" data-kind="pin" aria-pressed="false">PIN</button>
+    </div>
+    <label for="length"><span id="length-label">Kelime sayısı</span>: <output id="length-value" for="length">4</output></label>
+    <input id="length" type="range" min="3" max="8" value="4">
+    <div id="word-options">
+      <label class="opt"><input id="w-number" type="checkbox" checked> Sona sayı ekle</label>
+      <label class="opt"><input id="w-caps" type="checkbox" checked> Kelimeler büyük harfle başlasın</label>
+      <label for="separator">Ayraç
+        <select id="separator">
+          <option value="-">Kısa çizgi (Kahve-Masa)</option>
+          <option value=".">Nokta (Kahve.Masa)</option>
+          <option value="_">Alt çizgi (Kahve_Masa)</option>
+          <option value="">Bitişik (KahveMasa)</option>
+        </select>
+      </label>
+    </div>
+    <div id="char-options" hidden>
+      <label class="opt"><input id="c-upper" type="checkbox" checked> Büyük harf (A–Z)</label>
+      <label class="opt"><input id="c-lower" type="checkbox" checked> Küçük harf (a–z)</label>
+      <label class="opt"><input id="c-digit" type="checkbox" checked> Rakam (0–9)</label>
+      <label class="opt"><input id="c-symbol" type="checkbox" checked> Sembol (!?#…)</label>
+      <label class="opt"><input id="c-similar" type="checkbox" checked> Karışan karakterleri kullanma (0 O, 1 l I)</label>
+    </div>
+    <button id="generate" class="primary" type="button">Yeni şifreler üret</button>
+  </section>
+  <section class="panel" aria-label="Üretilen şifreler">
+    <p id="strength" class="muted" role="status"></p>
+    <ul id="list" class="pw-list"></ul>
+  </section>
+</main>
+</body>
+</html>
